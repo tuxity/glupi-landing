@@ -959,7 +959,8 @@
     confirmPayBtn.addEventListener('click', async () => {
       const code = modalCountryCode.value;
       const digits = stripLeadingZeros(modalPhone.value.replace(/\D/g, ''));
-      const fullPhone = code + digits;
+      // E.164: always send with leading + so backend + WhatsApp Cloud API treat it consistently.
+      const fullPhone = '+' + code + digits;
       confirmPayBtn.disabled = true;
       confirmPayBtn.textContent = 'Procesando...';
       try {
