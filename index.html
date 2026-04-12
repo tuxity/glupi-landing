@@ -330,7 +330,7 @@
           <p class="price-card__period">pago único · 6 meses</p>
           <p class="price-card__monthly">Equivale a <strong>$187/mes</strong></p>
           <p class="price-card__desc">Lo esencial para empezar bien tu tratamiento GLP-1.</p>
-          <button class="btn btn--outline-dark btn--block js-checkout" data-title="GLuPI — Plan Arranque (6 meses)" data-price="1499">Comprar Arranque</button>
+          <button class="btn btn--outline-dark btn--block js-checkout" data-plan="arranque" data-title="GLuPI — Plan Arranque (6 meses)" data-price="1499">Comprar Arranque</button>
         </div>
         <div class="price-card price-card--featured">
           <div class="price-card__badge">Más popular</div>
@@ -342,7 +342,7 @@
           <p class="price-card__period">pago único · 12 meses</p>
           <p class="price-card__monthly">Equivale a <strong>$156/mes</strong></p>
           <p class="price-card__desc">Acompañamiento completo con protocolo anti-rebote. Todo vía WhatsApp.</p>
-          <button class="btn btn--primary btn--block js-checkout" data-title="GLuPI — Plan Mantenimiento (12 meses)" data-price="2499">Comprar Mantenimiento</button>
+          <button class="btn btn--primary btn--block js-checkout" data-plan="mantenimiento" data-title="GLuPI — Plan Mantenimiento (12 meses)" data-price="2499">Comprar Mantenimiento</button>
         </div>
         <div class="price-card price-card--premium">
           <div class="price-card__tier">Personalizado</div>
@@ -353,7 +353,7 @@
           <p class="price-card__period">pago único · 12 meses</p>
           <p class="price-card__monthly">Equivale a <strong>$312/mes</strong></p>
           <p class="price-card__desc">Todo lo anterior + 12 videollamadas con nutrióloga certificada.</p>
-          <button class="btn btn--outline-dark btn--block js-checkout" data-title="GLuPI — Plan Premium (12 meses)" data-price="4999">Comprar Premium</button>
+          <button class="btn btn--outline-dark btn--block js-checkout" data-plan="premium" data-title="GLuPI — Plan Premium (12 meses)" data-price="4999">Comprar Premium</button>
         </div>
       </div>
 
@@ -512,9 +512,9 @@
       <h2 class="cta-banner__title">Empieza hoy tu programa de acompañamiento</h2>
       <p class="cta-banner__sub">Elige tu plan, paga con Mercado Pago, y comienza tu programa vía WhatsApp — te reconocemos automáticamente.</p>
       <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
-        <button class="btn btn--outline btn--lg js-checkout" data-title="GLuPI — Plan Arranque (6 meses)" data-price="1499">Arranque · $1,125 <span style="text-decoration:line-through;opacity:.6;font-size:.85em">$1,499</span></button>
-        <button class="btn btn--primary btn--lg js-checkout" data-title="GLuPI — Plan Mantenimiento (12 meses)" data-price="2499">Mantenimiento · $1,875 <span style="text-decoration:line-through;opacity:.6;font-size:.85em">$2,499</span></button>
-        <button class="btn btn--outline btn--lg js-checkout" data-title="GLuPI — Plan Premium (12 meses)" data-price="4999">Premium · $3,749 <span style="text-decoration:line-through;opacity:.6;font-size:.85em">$4,999</span></button>
+        <button class="btn btn--outline btn--lg js-checkout" data-plan="arranque" data-title="GLuPI — Plan Arranque (6 meses)" data-price="1499">Arranque · $1,125 <span style="text-decoration:line-through;opacity:.6;font-size:.85em">$1,499</span></button>
+        <button class="btn btn--primary btn--lg js-checkout" data-plan="mantenimiento" data-title="GLuPI — Plan Mantenimiento (12 meses)" data-price="2499">Mantenimiento · $1,875 <span style="text-decoration:line-through;opacity:.6;font-size:.85em">$2,499</span></button>
+        <button class="btn btn--outline btn--lg js-checkout" data-plan="premium" data-title="GLuPI — Plan Premium (12 meses)" data-price="4999">Premium · $3,749 <span style="text-decoration:line-through;opacity:.6;font-size:.85em">$4,999</span></button>
       </div>
       <p style="margin-top:1rem;opacity:.7;font-size:.875rem">Pago único. Sin suscripciones ni cargos recurrentes.</p>
     </div>
@@ -722,6 +722,7 @@
 
     let pendingTitle = '';
     let pendingPrice = 0;
+    let pendingPlan = '';
     let pendingBtn = null;
     let pendingOriginalText = '';
 
@@ -899,9 +900,10 @@
       }
     }
 
-    function openPhoneModal(title, price, btn) {
+    function openPhoneModal(title, price, plan, btn) {
       pendingTitle = title;
       pendingPrice = price;
+      pendingPlan = plan;
       pendingBtn = btn;
       pendingOriginalText = btn.textContent;
       document.getElementById('modalTitle').textContent = title.replace('GLuPI — ', '');
@@ -967,7 +969,7 @@
         const res = await fetch(API_URL + '/api/checkout/create', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ title: pendingTitle, unit_price: pendingPrice, quantity: 1, phone: fullPhone }),
+          body: JSON.stringify({ title: pendingTitle, unit_price: pendingPrice, quantity: 1, phone: fullPhone, tier: pendingPlan }),
         });
         if (!res.ok) throw new Error('API error');
         const data = await res.json();
@@ -994,7 +996,8 @@
       btn.addEventListener('click', () => {
         const title = btn.dataset.title;
         const price = parseInt(btn.dataset.price, 10);
-        openPhoneModal(title, price, btn);
+        const plan = btn.dataset.plan || '';
+        openPhoneModal(title, price, plan, btn);
       });
     });
 
