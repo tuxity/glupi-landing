@@ -1,0 +1,26 @@
+# GLuPI — Programa de acompañamiento para tratamiento GLP-1 en México
+
+> 12 meses de acompañamiento educativo vía WhatsApp para usuarios de
+> medicamentos GLP-1 (Ozempic, Wegovy, Mounjaro, Saxenda): manejo de
+> síntomas, preservación muscular y protocolo anti-rebote.
+
+## Páginas principales
+- [Página principal](https://glupi.com.mx/index.md): Landing con las 3 fases,
+  los planes y preguntas frecuentes.
+- [Blog](https://glupi.com.mx/blog/index.md): Índice de artículos basados en
+  evidencia sobre tratamiento GLP-1.
+
+## Artículos del blog
+- [¿Cuánto peso se baja con Ozempic?](https://glupi.com.mx/blog/cuanto-peso-se-baja-con-ozempic.md): Expectativas reales mes a mes basadas en STEP 1 y SURMOUNT-1.
+- [Efecto rebote con GLP-1](https://glupi.com.mx/blog/efecto-rebote-glp1.md): Por qué el 67% del peso perdido se recupera y cómo prevenirlo.
+- [Ejercicio y pérdida de peso con GLP-1](https://glupi.com.mx/blog/ejercicio-perdida-peso-glp1.md): La combinación de cardio y fuerza que maximiza resultados.
+- [Ozempic vs Mounjaro](https://glupi.com.mx/blog/ozempic-vs-mounjaro.md): Comparativa clínica completa.
+- [Pérdida de músculo con GLP-1](https://glupi.com.mx/blog/perdida-musculo-glp1.md): Hasta 40% del peso perdido puede ser músculo.
+- [Qué comer durante el tratamiento](https://glupi.com.mx/blog/que-comer-tratamiento-glp1.md): Guía de alimentación mexicana.
+
+## Legal
+- [Aviso de privacidad](https://glupi.com.mx/aviso-de-privacidad.md)
+- [Términos y condiciones](https://glupi.com.mx/terminos-y-condiciones.md)
+
+## Optional
+- [Contenido completo en markdown](https://glupi.com.mx/llms-full.txt)
