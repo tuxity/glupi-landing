@@ -91,10 +91,9 @@ export default {
       if (mdPath) {
         mutable.headers.append("Link", `<${mdPath}>; rel="alternate"; type="text/markdown"`);
       }
+      const existingVary = mutable.headers.get("Vary");
+      mutable.headers.set("Vary", mergeVary(existingVary, "Accept"));
     }
-
-    const existingVary = mutable.headers.get("Vary");
-    mutable.headers.set("Vary", mergeVary(existingVary, "Accept"));
 
     return mutable;
   },
