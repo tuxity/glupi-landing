@@ -10,6 +10,16 @@ Guías y artículos basados en evidencia para que tu tratamiento GLP-1 funcione 
 
 ---
 
+## Resultados
+
+### [¿Cuánto peso se baja con Ozempic? Expectativas reales mes a mes](cuanto-peso-se-baja-con-ozempic.md)
+
+El promedio en ensayos clínicos es ~15% del peso corporal en 68 semanas — no los "20 kilos en 3 meses" de TikTok. Guía mes a mes de lo que realmente debes esperar.
+
+*19 de abril de 2026 · 9 min de lectura*
+
+---
+
 ## Efecto rebote
 
 ### [Efecto rebote con GLP-1: ¿Qué pasa cuando dejas el medicamento?](efecto-rebote-glp1.md)
